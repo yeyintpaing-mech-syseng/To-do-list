@@ -40,34 +40,3 @@ Goodbye!
 | `remove <n>` | Delete task number `n` |
 | `help` | Show the list of commands |
 | `quit` | Save and exit |
-
-## Build and run
-
-You need a C++17 compiler such as `g++`, `clang++` or Visual Studio.
-
-```
-g++ -std=c++17 -O2 main.cpp -o todo
-./todo
-```
-
-On Windows with Visual Studio, create a Console App, paste in the contents of `main.cpp` and press Ctrl + F5.
-
-## How it works
-
-- **`Task` struct** holds the task text and whether it is done.
-- **`std::vector<Task>`** stores all tasks in memory.
-- **`loadTasks` / `saveTasks`** read and write `tasks.txt`, one task per line. A leading `1` or `0` marks done or not done.
-- **`parseTaskNumber`** safely converts the text a user types into a position in the list.
-- **Main loop** reads a line, splits it into a command and an argument, and runs the matching action.
-
-## Concepts practised
-
-Structs, `std::vector`, functions, references and `const`, string parsing with `std::istringstream`, file I/O with `std::ifstream` and `std::ofstream`, exception handling and input validation.
-
-## Ideas for improvement
-
-- An `undo` command
-- Task priorities (high, medium, low)
-- A `clear` command that removes all finished tasks
-- Due dates and sorting
-- Unit tests with Catch2 or GoogleTest
